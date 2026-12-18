@@ -1,26 +1,383 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background: #f8f7f4;
+  color: #242424;
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+.portfolio {
+  min-height: 100vh;
+}
+
+/* Header */
+
+.portfolio-header {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wordmark {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.wordmark span {
+  font-weight: 300;
+  color: #99938a;
+}
+
+.portfolio-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.portfolio-nav button {
+  font-size: 13px;
+  color: #777;
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 200ms, border-color 200ms;
+}
+
+.portfolio-nav button:hover,
+.portfolio-nav button.active {
+  color: #222;
+  border-bottom-color: #222;
+}
+
+/* Main content */
+
+.portfolio-main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px 48px 64px;
+}
+
+/* Featured slideshow */
+
+.featured-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.featured-panel {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #e9e6e0;
+  text-align: left;
+}
+
+.featured-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.featured-incoming {
+  opacity: 0;
+}
+
+.featured-incoming.visible {
+  animation: featured-fade 1s ease-in-out forwards;
+}
+
+@keyframes featured-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.featured-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 20px 20px;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.55)
+  );
+  color: white;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.featured-panel:hover .featured-caption,
+.featured-panel:focus-visible .featured-caption {
+  opacity: 1;
+}
+
+.featured-controls {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+}
+
+.featured-controls button {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  transition: color 200ms;
+}
+
+.featured-controls button:hover {
+  color: #222;
+}
+
+/* Photography grid */
+
+.photo-grid {
+  columns: 3;
+  column-gap: 16px;
+}
+
+.photo-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  break-inside: avoid;
+  overflow: hidden;
+  text-align: left;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 500ms ease;
+}
+
+.photo-item:hover img {
+  transform: scale(1.025);
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px 20px 16px;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.65)
+  );
+  color: white;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.photo-item:hover .photo-caption,
+.photo-item:focus-visible .photo-caption {
+  opacity: 1;
+}
+
+/* Footer */
+
+.portfolio-footer {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px 48px;
+  border-top: 1px solid #e2dfda;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #777;
+}
+
+.portfolio-footer a {
+  margin-left: 24px;
+  transition: color 200ms;
+}
+
+.portfolio-footer a:hover {
+  color: #222;
+}
+
+/* Lightbox */
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #111;
+  color: white;
+  padding: 40px;
+}
+
+.photo-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-image {
+  max-width: 90vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  margin-top: 18px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  z-index: 1;
+  font-size: 36px;
+  padding: 12px 18px;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  transition: background 200ms;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox-prev {
+  left: 8px;
+  top: 45%;
+}
+
+.lightbox-next {
+  right: 8px;
+  top: 45%;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .photo-grid {
+    columns: 2;
+  }
+
+  .portfolio-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .portfolio-header {
+    padding: 20px;
+  }
+
+  .wordmark {
+    font-size: 30px;
+  }
+
+  .portfolio-main {
+    padding: 8px 20px 40px;
+  }
+
+  .portfolio-nav {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .featured-panels {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .photo-grid {
+    columns: 1;
+  }
+
+  .photo-item {
+    margin-bottom: 12px;
+  }
+
+  .portfolio-footer {
+    padding: 24px 20px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .portfolio-footer a {
+    margin-left: 0;
+    margin-right: 24px;
+  }
+
+  .photo-lightbox {
+    padding: 16px;
+  }
+
+  .lightbox-image {
+    max-width: 100%;
+    max-height: 80vh;
+  }
+
+  .lightbox-close,
+  .lightbox-prev,
+  .lightbox-next {
+    font-size: 28px;
+    padding: 8px 12px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio *,
+  .portfolio *::before,
+  .portfolio *::after {
+    transition: none;
+  }
+
+  .featured-incoming.visible {
+    animation-duration: 1ms;
+  }
 }
